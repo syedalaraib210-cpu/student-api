@@ -7,6 +7,8 @@ const student = require("./models/students");
 
 const router = require("./routes/studentRoutes");
 
+const authRoutes = require("./routes/authRoutes");
+
 //CONNECT DATABASE
 connectDB();
 
@@ -21,5 +23,7 @@ app.get("/",(req,res) =>
 
 // Student Routes
 app.use("/students",router);
+
+app.use("/auth", authRoutes);
 
 module.exports = app;
