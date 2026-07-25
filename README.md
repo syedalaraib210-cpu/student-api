@@ -4,14 +4,13 @@ A RESTful Student Management API built with Node.js, Express.js, MongoDB, and Mo
 
 ## Features
 
-- Create a new student
-- Get all students
-- Get a student by ID
-- Update student details
-- Delete a student
-- MongoDB database integration
-- RESTful API design
-- MVC architecture
+- Student CRUD API
+- MVC Architecture
+- MongoDB with Mongoose
+- Environment Variables using dotenv
+- User Registration
+- Password Hashing using bcrypt
+- RESTful API
 
 ## Technologies Used
 
