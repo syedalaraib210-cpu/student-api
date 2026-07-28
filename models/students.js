@@ -16,7 +16,14 @@ const studentSchema= mongoose.Schema(
         {
             type: String,
             required: true
+        },
+
+        photo:
+        {
+            type: String,
+            default: null
         }
+        
     }
 );
 module.exports = mongoose.model("Student",studentSchema);

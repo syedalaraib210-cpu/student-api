@@ -1,6 +1,7 @@
 const express= require("express");
 const authenticate = require("../middleware/authMiddleware");
 const authorizeAdmin = require("../middleware/adminMiddleware");
+const upload = require("../middleware/uploadMiddleware");
 const router=express.Router();
 const {
 
@@ -8,7 +9,9 @@ const {
     getStudent,
     createStudent,
     updateStudent,
-    deleteStudent
+    deleteStudent,
+    uploadPhoto
+
 } = require("../controller/studentController");
 router.get(
     "/",
@@ -17,6 +20,12 @@ router.get(
 );
 router.get("/:id",authenticate,getStudent);
 router.post("/",authenticate,createStudent);
+router.post(
+    "/:id/upload",
+    authenticate,
+    upload.single("photo"),
+    uploadPhoto
+);
 router.put("/:id",authenticate,updateStudent);
 router.delete("/:id",authenticate,authorizeAdmin,deleteStudent);
 

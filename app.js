@@ -26,4 +26,6 @@ app.use("/students",router);
 
 app.use("/auth", authRoutes);
 
+app.use("/uploads", express.static("uploads"));
+
 module.exports = app;
