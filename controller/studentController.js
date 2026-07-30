@@ -28,8 +28,17 @@ const getStudents= async(req,res,next) =>
         const limit = parseInt(req.query.limit) || 5;
         const page = parseInt(req.query.page) || 1;
         const skip = (page-1) * limit;
+        const filter ={};
+        if(req.query.city)
+        {
+            filter.city = req.query.city;
+        }
+        if(req.query.age)
+        {
+            filter.age = Number(req.query.age);
+        }
 
-        const students = await Student.find().skip(skip).limit(limit);
+        const students = await Student.find(filter).skip(skip).limit(limit);
         if(!students)
         {
             res.status(404).json({
