@@ -1,5 +1,9 @@
 const Student= require("../models/students");
 
+const studentSchema = require("../validations/studentValidations");
+
+const asynHandle= require("../utils/asyncHandler");
+
 // get one student
 const getStudent= async(req,res) =>
 {
@@ -22,7 +26,7 @@ const getStudent= async(req,res) =>
 };
 
 // get all students
-const getStudents= async(req,res) =>
+const getStudents= asyncHandler(async(req,res) =>
 {
     try{
         const students = await Student.find();
@@ -40,11 +44,12 @@ const getStudents= async(req,res) =>
             message: error.message
         });
     }
-};
+});
 
 
 // CREATE STUDENT
 const createStudent = async (req, res) => {
+
 
     try {
 

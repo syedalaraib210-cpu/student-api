@@ -1,10 +1,11 @@
 const User = require("../models/User");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
-
+const userSchema = require("../validations/userValidations");
 
 const register = async (req, res) =>
 {
+
     try
     {
         const { name, email, password } = req.body;

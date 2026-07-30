@@ -2,6 +2,8 @@ const express= require("express");
 const authenticate = require("../middleware/authMiddleware");
 const authorizeAdmin = require("../middleware/adminMiddleware");
 const upload = require("../middleware/uploadMiddleware");
+const studentSchema = require("../validations/studentValidations");
+const validationMiddleware = require("../middleware/validationMiddleware");
 const router=express.Router();
 const {
 
@@ -19,7 +21,7 @@ router.get(
     getStudents
 );
 router.get("/:id",authenticate,getStudent);
-router.post("/",authenticate,createStudent);
+router.post("/",authenticate,validationMiddleware(studentSchema),createStudent);
 router.post(
     "/:id/upload",
     authenticate,
