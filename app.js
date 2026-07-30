@@ -9,6 +9,8 @@ const router = require("./routes/studentRoutes");
 
 const authRoutes = require("./routes/authRoutes");
 
+const errorHandler = require("./middleware/errorMiddleware");
+
 //CONNECT DATABASE
 connectDB();
 
@@ -27,5 +29,7 @@ app.use("/students",router);
 app.use("/auth", authRoutes);
 
 app.use("/uploads", express.static("uploads"));
+
+app.use(errorHandler);
 
 module.exports = app;

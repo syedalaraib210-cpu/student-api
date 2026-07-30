@@ -3,7 +3,7 @@ const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
 const userSchema = require("../validations/userValidations");
 
-const register = async (req, res) =>
+const register = async (req, res,next) =>
 {
 
     try
@@ -36,13 +36,11 @@ const register = async (req, res) =>
     }
     catch(error)
     {
-        res.status(500).json({
-            message: error.message
-        });
+        next(error);
     }
 };
 
-const login = async (req, res) => {
+const login = async (req, res,next) => {
     try {
 
         const { email, password } = req.body;
@@ -81,9 +79,7 @@ const login = async (req, res) => {
 
     } catch (error) {
 
-        res.status(500).json({
-            message: error.message
-        });
+        next(error);
 
     }
 };

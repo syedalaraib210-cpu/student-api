@@ -2,10 +2,8 @@ const Student= require("../models/students");
 
 const studentSchema = require("../validations/studentValidations");
 
-const asynHandle= require("../utils/asyncHandler");
-
 // get one student
-const getStudent= async(req,res) =>
+const getStudent= async(req,res,next) =>
 {
     try{
         const student = await Student.findById(req.params.id);
@@ -19,14 +17,12 @@ const getStudent= async(req,res) =>
     }
     catch(error)
     {
-        res.status(500).json({
-            message: error.message
-        });
+        next(error);
     }
 };
 
 // get all students
-const getStudents= asyncHandler(async(req,res) =>
+const getStudents= async(req,res,next) =>
 {
     try{
         const students = await Student.find();
@@ -40,15 +36,13 @@ const getStudents= asyncHandler(async(req,res) =>
     }
     catch(error)
     {
-        res.status(500).json({
-            message: error.message
-        });
+        next(error);
     }
-});
+};
 
 
 // CREATE STUDENT
-const createStudent = async (req, res) => {
+const createStudent = async (req, res,next) => {
 
 
     try {
@@ -59,9 +53,7 @@ const createStudent = async (req, res) => {
 
     } catch (error) {
 
-        res.status(500).json({
-            message: error.message
-        });
+        next(error);
 
     }
 
@@ -69,7 +61,7 @@ const createStudent = async (req, res) => {
 
 
 // UPDATE STUDENT
-const updateStudent = async (req, res) => {
+const updateStudent = async (req, res,next) => {
 
     try {
 
@@ -98,16 +90,14 @@ const updateStudent = async (req, res) => {
 
     } catch (error) {
 
-        res.status(500).json({
-            message: error.message
-        });
+        next(error);
 
     }
 
 };
 
 // DELETE STUDENT
-const deleteStudent = async (req, res) => {
+const deleteStudent = async (req, res,next) => {
 
     try {
 
@@ -127,16 +117,14 @@ const deleteStudent = async (req, res) => {
 
     } catch (error) {
 
-        res.status(500).json({
-            message: error.message
-        });
+        next(error);
 
     }
 
 };
 
 
-const uploadPhoto = async (req,res)=>{
+const uploadPhoto = async (req,res,next)=>{
 
     try{
 
@@ -174,9 +162,7 @@ const uploadPhoto = async (req,res)=>{
 
     catch(error){
 
-        res.status(500).json({
-            message:error.message
-        });
+        next(error);
 
     }
 
