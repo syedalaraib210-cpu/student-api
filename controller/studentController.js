@@ -25,7 +25,11 @@ const getStudent= async(req,res,next) =>
 const getStudents= async(req,res,next) =>
 {
     try{
-        const students = await Student.find();
+        const limit = parseInt(req.query.limit) || 5;
+        const page = parseInt(req.query.page) || 1;
+        const skip = (page-1) * limit;
+
+        const students = await Student.find().skip(skip).limit(limit);
         if(!students)
         {
             res.status(404).json({
