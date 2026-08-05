@@ -2,6 +2,7 @@ const User = require("../models/User");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
 const userSchema = require("../validations/userValidations");
+const sendEmail = require("../utils/sendEmail");
 
 const register = async (req, res,next) =>
 {
@@ -28,6 +29,18 @@ const register = async (req, res,next) =>
         });
 
         await newUser.save();
+
+        await sendEmail(
+            email,
+           "Welcome to Student API",
+           `Hello ${name},
+
+            Welcome to Student API!
+
+            Your account has been created successfully.
+
+           Thank you for registering.`
+        );
 
         res.status(201).json({
             message: "User registered successfully"
