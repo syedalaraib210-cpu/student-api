@@ -5,4 +5,6 @@ const userSchema = require("../validations/userValidations");
 const validationMiddleware = require("../middleware/validationMiddleware");
 router.post("/login", authRouter.login);
 router.post("/register",validationMiddleware(userSchema),authRouter.register);
+router.post("/forgot-password",authRouter.forgotPassword);
+router.post("/reset-password/:token", authRouter.resetPassword);
 module.exports= router;
