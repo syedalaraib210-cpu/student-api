@@ -15,6 +15,19 @@ const {
     uploadPhoto
 
 } = require("../controller/studentController");
+
+/**
+ * @swagger
+ * /students:
+ *   get:
+ *     summary: Get all students
+ *     tags:
+ *       - Students
+ *     responses:
+ *       200:
+ *         description: Successfully retrieved all students
+ */
+
 router.get(
     "/",
     authenticate,

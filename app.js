@@ -1,5 +1,9 @@
 const express= require("express");
 
+const swaggerUI = require("swagger-ui-express");
+
+const swaggerSpec = require("./config/swagger");
+
 const helmet = require("helmet");
 
 const cors = require("cors");
@@ -47,6 +51,12 @@ connectDB();
 
 //// Middleware
 app.use(express.json());
+
+app.use(
+    "/api-docs",
+    swaggerUI.serve,
+    swaggerUI.setup(swaggerSpec)
+);
 
 // Home Route
 app.get("/",(req,res) =>
