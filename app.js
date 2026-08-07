@@ -1,5 +1,36 @@
 const express= require("express");
+
+const helmet = require("helmet");
+
+const cors = require("cors");
+
+const mongoSanitize = require("express-mongo-sanitize");
+
+const hpp = require("hpp");
+
+const rateLimit = require("express-rate-limit");
+
+const limiter = rateLimit({
+
+    windowMs: 15 * 60 * 1000,
+
+    max: 100,
+
+    message: "Too many requests. Please try again later."
+
+});
+
 const app= express();
+
+app.use(helmet());
+
+app.use(cors());
+
+app.use(mongoSanitize());
+
+app.use(limiter);
+
+app.use(hpp());
 
 const connectDB = require("./config/studentDB");
 
