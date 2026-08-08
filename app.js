@@ -12,6 +12,8 @@ const mongoSanitize = require("express-mongo-sanitize");
 
 const hpp = require("hpp");
 
+const morgan = require("morgan");
+
 const rateLimit = require("express-rate-limit");
 
 const limiter = rateLimit({
@@ -35,6 +37,8 @@ app.use(mongoSanitize());
 app.use(limiter);
 
 app.use(hpp());
+
+app.use(morgan("dev"));
 
 const connectDB = require("./config/studentDB");
 

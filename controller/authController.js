@@ -1,6 +1,7 @@
 const User = require("../models/User");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
+const logger = require("../utils/logger");
 const userSchema = require("../validations/userValidations");
 const sendEmail = require("../utils/sendEmail");
 const crypto = require("crypto");
@@ -43,6 +44,8 @@ const register = async (req, res,next) =>
            Thank you for registering.`
         );
 
+        logger.info("User registered successfully");
+
         res.status(201).json({
             message: "User registered successfully"
         });
@@ -70,6 +73,7 @@ const login = async (req, res,next) => {
         const isMatch = await bcrypt.compare(password, user.password);
 
         if (!isMatch) {
+            logger.warn("Invalid login attempt");
             return res.status(401).json({
                 message: "Invalid credentials"
             });
@@ -85,6 +89,8 @@ const login = async (req, res,next) => {
                 expiresIn: "20h"
             }
         );
+
+        logger.info("User logged in successfully");
 
         res.status(200).json({
             message: "Login successful",

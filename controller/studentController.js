@@ -1,5 +1,7 @@
 const Student= require("../models/students");
 
+const logger = require("../utils/logger");
+
 const studentSchema = require("../validations/studentValidations");
 
 // get one student
@@ -63,6 +65,8 @@ const createStudent = async (req, res,next) => {
 
         const student = await Student.create(req.body);
 
+        logger.info("Student created successfully");
+
         res.status(201).json(student);
 
     } catch (error) {
@@ -99,6 +103,7 @@ const updateStudent = async (req, res,next) => {
             });
 
         }
+        logger.info("Student updated successfully");
 
         res.status(200).json(student);
 
@@ -124,6 +129,7 @@ const deleteStudent = async (req, res,next) => {
             });
 
         }
+        logger.info("Student updated successfully");
 
         res.status(200).json({
             message: "Student deleted successfully"
